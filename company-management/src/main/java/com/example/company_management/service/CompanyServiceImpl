@@ -1,0 +1,26 @@
+package com.example.company_management.service;
+
+import org.springframework.stereotype.Service;
+import java.util.List;
+import com.example.company_management.entity.Company;
+import com.example.company_management.repository.CompanyRepository;
+
+@Service
+public class CompanyServiceImpl implements CompanyService {
+
+    private final CompanyRepository repository;
+
+    public CompanyServiceImpl(CompanyRepository repository) {
+        this.repository = repository;
+    }
+
+    @Override
+    public List<Company> getAllCompanies() {
+        return repository.findAll();
+    }
+
+    @Override
+    public Company saveCompany(Company company) {
+        return repository.save(company);
+    }
+}

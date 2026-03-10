@@ -1,0 +1,55 @@
+package com.example.company_management.controller;
+
+import com.example.company_management.entity.Company;
+import com.example.company_management.service.CompanyService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/companies")
+@CrossOrigin(origins = "*")
+public class CompanyController {
+
+    @Autowired
+    private CompanyService companyService;
+
+    // 🔹 Test Mapping (Very Important)
+    @GetMapping("/hello")
+    public String hello() {
+        return "HELLO WORKING";
+    }
+
+    // 🔹 Get All Companies
+    @GetMapping
+    public List<Company> getAllCompanies() {
+        return companyService.getAllCompanies();
+    }
+
+    // 🔹 Get Company By ID
+    @GetMapping("/{id}")
+    public Company getCompanyById(@PathVariable Long id) {
+        return companyService.getCompanyById(id);
+    }
+
+    // 🔹 Create Company
+    @PostMapping
+    public Company createCompany(@RequestBody Company company) {
+        return companyService.createCompany(company);
+    }
+
+    // 🔹 Update Company
+    @PutMapping("/{id}")
+    public Company updateCompany(@PathVariable Long id,
+                                 @RequestBody Company company) {
+        return companyService.updateCompany(id, company);
+    }
+
+    // 🔹 Delete Company
+    @DeleteMapping("/{id}")
+    public String deleteCompany(@PathVariable Long id) {
+        companyService.deleteCompany(id);
+        return "Company deleted successfully";
+    }
+}
